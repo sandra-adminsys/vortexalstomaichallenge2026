@@ -1,0 +1,13 @@
+model,sensor,split,held_out_pass,n,coverage,mae,rmse,r2
+ai_gbm,s1,test,7,801,0.999,0.0269,0.0408,0.6584
+ai_gbm,s1,test,8,866,0.999,0.0311,0.0471,0.3935
+ai_gbm,s1,test,36,1991,0.997,0.0388,0.063,0.8834
+ai_gbm,s1,test,37,1983,1.0,0.0313,0.0496,0.8572
+ai_gbm,s1,test,ALL,5641,0.999,0.0333,0.0533,0.8626
+ai_gbm,s1,validation,1,10921,0.998,0.0341,0.0533,0.8308
+ai_gbm,s1,validation,2,10902,0.997,0.0348,0.0572,0.8906
+ai_gbm,s1,validation,3,10792,0.998,0.0319,0.0486,0.8471
+ai_gbm,s1,validation,4,9267,0.996,0.0343,0.0555,0.8982
+ai_gbm,s1,validation,5,8764,0.998,0.0308,0.0476,0.8636
+ai_gbm,s1,validation,6,8847,0.997,0.0343,0.055,0.902
+ai_gbm,s1,validation,ALL,59493,0.998,0.0334,0.0531,0.8789

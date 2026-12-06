@@ -1,0 +1,9 @@
+option,libelle,duree_s,energie_Wh,r2_test,mae_test
+depart,Depart (avant optimisation),322,1.853,0.8587,0.0335
+base,Doublons supprimes + plis en parallele,130,0.635,0.8587,0.0335
+B,Variante gbm_loc seule,81,0.332,0.8587,0.0335
+C,150 iterations a taux 0.1,78,0.282,0.8626,0.0333
+D,Une fenetre d'apprentissage sur deux,94,0.337,0.8557,0.0340
+E,Arret precoce,127,0.546,0.8587,0.0335
+B+C,gbm_loc seule + 150 iterations (retenu),53,0.196,0.8626,0.0333
+B+C+D,B+C + une fenetre sur deux,42,0.136,0.8562,0.0338

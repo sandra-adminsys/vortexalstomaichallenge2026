@@ -1,0 +1,5 @@
+variant,max_depth,learning_rate,max_iter,min_samples_leaf,val_r2,val_mae,val_rmse,coverage
+gbm_loc,3,0.1,150,20,0.8345,0.0391,0.062,0.998
+gbm_loc,3,0.1,150,60,0.8341,0.0391,0.0621,0.998
+gbm_loc,5,0.1,150,20,0.8789,0.0334,0.0531,0.998
+gbm_loc,5,0.1,150,60,0.878,0.0334,0.0533,0.998
