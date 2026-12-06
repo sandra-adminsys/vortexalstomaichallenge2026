@@ -4,7 +4,7 @@ Ce guide explique, étape par étape, comment installer et exécuter le projet s
 
 ## 1. Ce qu'il faut avoir
 
-Python 3.12 ou plus récent, et quelques Go de mémoire libre (le nettoyage de trois fichiers a demandé un pic d'environ 1,4 Go). Le calcul principal tient en moins de deux minutes sur un ordinateur portable ordinaire, sans carte graphique. Les données brutes ne sont pas fournies dans ce dossier : elles appartiennent à Alstom. Il faut donc soit disposer des CSV du datalogger, soit des fichiers intermédiaires décrits plus bas.
+Python 3.12 ou plus récent, et **8 Go de mémoire vive** pour le jeu complet : le nettoyage des 4 CSV du samedi (1,1 à 1,2 Go chacun) a atteint un pic mesuré de 5,5 Go, et celui des 3 CSV du vendredi (0,1 à 0,2 Go chacun) un pic de 1,1 Go. Aucune carte graphique n'est nécessaire. Sur le jeu complet, la chaîne dure 102 s à partir des tronçons déjà calculés, et 204 s depuis les 7 CSV bruts (5,0 Go), mesurés sur un seul ordinateur. Les données brutes ne sont pas fournies dans ce dossier : elles appartiennent à Alstom. Il faut donc soit disposer des CSV du datalogger, soit des fichiers intermédiaires décrits plus bas.
 
 ## 2. Installer
 
@@ -79,7 +79,7 @@ python run_all.py --input data/raw/fichier_1.csv data/raw/fichier_2.csv --trip S
 python run_all.py
 ```
 
-Le temps de calcul sur le jeu complet (7 enregistreurs, 38 passages) est d'environ 100 secondes sans nettoyage. Le nettoyage des CSV bruts ajoute quelques secondes par fichier.
+Le temps de calcul sur le jeu complet (7 enregistreurs, 38 passages) est d'environ 100 secondes sans nettoyage. Le nettoyage des CSV bruts ajoute de 2 à 21 s par fichier (96,6 s pour les 7 fichiers).
 
 Si vous ajoutez plus tard un second jeu de données, relancez la même commande avec les nouveaux fichiers et de nouveaux noms : rien n'est écrasé, et les passages déjà numérotés gardent leur numéro.
 

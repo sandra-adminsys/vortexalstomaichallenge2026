@@ -8,7 +8,7 @@ Il travaille sur des fenêtres glissantes de 1 s. Pour chaque fenêtre, trois mo
 
 ## Pourquoi un gradient boosting
 
-Nous avons retenu un `HistGradientBoosting` de scikit-learn plutôt qu'un réseau de neurones. Il gère bien les 11 variables d'entrée, il s'entraîne en 53 s sur un processeur ordinaire, et l'importance des variables se lit directement. Pour un sujet où l'explicabilité compte et où la référence statistique atteint déjà un R² de 0,842, un réseau de neurones n'aurait pas été justifié.
+Nous avons retenu un `HistGradientBoosting` de scikit-learn plutôt qu'un réseau de neurones. Il gère bien les 11 variables d'entrée, il s'entraîne en 53 s sur un seul processeur, sans carte graphique, et l'importance des variables se lit directement. Pour un sujet où l'explicabilité compte et où la référence statistique atteint déjà un R² de 0,842, un réseau de neurones n'aurait pas été justifié.
 
 ## Ce qu'il reçoit en entrée
 
