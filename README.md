@@ -28,7 +28,7 @@ Ce dossier contient ce que demande le sujet : le code, les notebooks, les modèl
 
 ```
 LIVRABLE_VORTEX/
-├── 00_LISEZ_MOI.md
+├── README.md
 ├── 01_note_de_synthese/        note de synthèse (md et pdf)
 ├── 02_methodologie/
 │   ├── EXPLICATION.md          explication claire avec diagrammes UML
