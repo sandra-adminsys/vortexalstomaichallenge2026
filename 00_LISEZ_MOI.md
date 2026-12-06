@@ -2,6 +2,16 @@
 
 Ce dossier contient ce que demande le sujet : le code, les notebooks, les modèles, une carte interactive, l'étude statistique, une note de synthèse et l'estimation des impacts. Pour comprendre le travail, lisez d'abord `02_methodologie/EXPLICATION.md`, puis la note de synthèse. Pour exécuter le projet, suivez `02_methodologie/COMMENT_LANCER.md`.
 
+## Équipe VORTEX
+
+**Réalisation**
+1. Sandra HANBO
+2. Manke Henoch Prince Dylan KOKORA
+
+**Relecture et vérification**
+3. Rhina Monika LACMOU DZUFO
+4. Carele DIFFO
+
 ## Où trouver chaque livrable
 
 | Livrable demandé | Où le trouver |

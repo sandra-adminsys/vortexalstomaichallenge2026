@@ -2,6 +2,8 @@
 
 *Version du 6 décembre 2026. Les chiffres viennent des exécutions sur le jeu complet (vendredi + samedi) et sont à reconfirmer dans le notebook `notebooks/02_test_projet_complet.ipynb`.*
 
+*Réalisation : Sandra HANBO, Manke Henoch Prince Dylan KOKORA. Relecture et vérification : Rhina Monika LACMOU DZUFO, Carele DIFFO.*
+
 ## 1. Problème
 Repérer les tronçons de voie qui méritent une inspection, à partir des vibrations et chocs mesurés sur un moteur de rame. Livrables : une carte interactive des zones les plus sollicitées et une comparaison entre une référence statistique et un modèle d'IA.
 
