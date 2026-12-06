@@ -36,12 +36,12 @@ Repérer les tronçons de voie qui méritent une inspection, à partir des vibra
 | IA (gradient boosting, 3 axes) | 0,863 | 0,0333 | 99,9 % |
 
 - Sur les fenêtres de 1 s, le Vrms prédit atteint R² 0,848 (axes : x 0,86, y 0,87, z 0,69).
-- **Lecture honnête :** face à une référence statistique par enregistreur, l'IA est au même niveau (R² un peu plus haut, MAE un peu plus bas pour la statistique). Elle ne gagne nettement que contre la référence commune et sur le vendredi seul.
+- **Lecture honnête :** face à une référence statistique par enregistreur, l'IA est au même niveau : R² de 0,863 contre 0,842, mais MAE de 0,0333 g contre 0,0320 g pour la statistique. Elle ne gagne de façon marquée que contre la référence commune et sur le vendredi seul.
 - **Anomalies :** 58 tronçons *critical* dans 43 lieux (liste : `data/features/critical_segments.csv`, classement : `top20_flagged_locations.csv`).
 - La consommation énergétique par étape est mesurée par `src/energy.py` (voir `02_methodologie/energie.md`).
 
 ## 5. Limites
-1. **Pas de vérité terrain** : un tronçon *critical* est un candidat reproduit par plusieurs enregistreurs, pas un défaut prouvé.
+1. **Pas de vérité terrain** : un tronçon *critical* est un candidat reproduit par au moins deux enregistreurs, pas un défaut prouvé.
 2. **Deux rames probables** : les niveaux ne sont pas comparables d'un jour à l'autre sans référence par enregistreur ; un autre jour ou une autre rame sera un test plus sévère.
 3. « Vibration sur 3 axes » est interprétée comme le niveau rms par axe et par fenêtre de 1 s, pas la forme d'onde.
 4. Les seuils z (4 et 6) ne sont calibrés sur aucune étiquette.

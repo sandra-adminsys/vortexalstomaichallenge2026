@@ -6,11 +6,11 @@ Pour relancer : `python -m src.features.run`, puis `python -m src.stats.findings
 
 ## La référence statistique
 
-Pour chaque tronçon, nous comparons la vibration mesurée à celle qu'on attend en cet endroit, d'après les autres passages. Le lieu explique beaucoup plus que la vitesse seule : une médiane par lieu et par enregistreur atteint un R² de 0,84 sur les passages de test, contre 0,07 à 0,12 pour les références qui ignorent l'enregistreur ou ne regardent que la vitesse. La référence statistique par enregistreur est donc une base solide, que l'IA ne dépasse que de peu.
+Pour chaque tronçon, nous comparons la vibration mesurée à celle qu'on attend en cet endroit, d'après les autres passages. Le lieu explique plus que la vitesse seule : une médiane par lieu et par enregistreur atteint un R² de 0,84 sur les passages de test, contre 0,07 à 0,12 pour les références qui ignorent l'enregistreur ou ne regardent que la vitesse. La référence statistique par enregistreur est donc une base solide, que l'IA dépasse de 0,021 de R².
 
 ## Ce que signalent les alertes
 
-Le jeu complet compte **2 258 tronçons en niveau watch** et **58 en niveau critical**, répartis sur **43 lieux**. Les critical se concentrent sur quelques enregistreurs : 19 pour `S-B2-TM1`, 14 pour `S-B1-TM1`, 9 pour `T2-B2-TM1` et 7 chacun pour `S-B1-TM2` et `S-B2-TM2`. Le passage 9 à lui seul en porte 22, ce qui suggère un passage inhabituel (vitesse ou conditions) à examiner avant de conclure. Les critical se situent surtout à vitesse élevée (médiane de 78 km/h).
+Le jeu complet compte **2 258 tronçons en niveau watch** et **58 en niveau critical**, répartis sur **43 lieux**. Les critical se répartissent ainsi entre les 7 enregistreurs : 19 pour `S-B2-TM1`, 14 pour `S-B1-TM1`, 9 pour `T2-B2-TM1` et 7 chacun pour `S-B1-TM2` et `S-B2-TM2`. Le passage 9 à lui seul en porte 22, ce qui suggère un passage inhabituel (vitesse ou conditions) à examiner avant de conclure. La vitesse médiane des critical est de 78 km/h.
 
 ## Les lieux les plus signalés
 
@@ -29,18 +29,18 @@ Les dix premiers lieux du classement (`resultats/top20_flagged_locations.csv`) s
 | 449 | −0,3843 | 3 | 2 | 3 | 2 | 0,94 | 48 |
 | 397 | −0,3714 | 3 | 2 | 2 | 2 | 1,32 | 86 |
 
-Deux zones ressortent. La première, autour de la longitude −0,313, est lente (de 15 à 30 km/h) et sort les pics les plus forts (jusqu'à 2,9 g), vus par cinq enregistreurs sur sept passages : c'est le signal le plus convaincant. La seconde, entre −0,353 et −0,349, est rapide (de 48 à 70 km/h).
+Deux zones ressortent. La première, autour de la longitude −0,313, se situe à 15 à 30 km/h et sort les pics les plus élevés (jusqu'à 2,9 g), vus par cinq enregistreurs sur sept passages : c'est le signal le plus convaincant. La seconde, entre −0,353 et −0,349, se situe à 48 à 70 km/h.
 
 ## Un signal qui ne se répète pas toujours
 
-Parmi les lieux traversés au moins six fois, **85 % ne sont signalés que dans moins de 20 % des passages**. Un lieu signalé une fois n'est donc pas un défaut établi : la plupart des alertes sont ponctuelles. C'est la raison pour laquelle nous présentons les alertes comme des pistes à vérifier, et la répétition d'un signalement comme le meilleur indice.
+Parmi les lieux traversés au moins six fois, **85 % ne sont signalés que dans moins de 20 % des passages**. Un lieu signalé une fois n'est donc pas un défaut établi : les alertes ponctuelles sont majoritaires. C'est la raison pour laquelle nous présentons les alertes comme des pistes à vérifier, et la répétition d'un signalement comme le meilleur indice.
 
 ## Réserves
 
 1. Les enregistreurs ne sont pas posés au même endroit (bogie 1 ou 2, moteur 1 ou 2) et leurs niveaux diffèrent. Le z est calculé par enregistreur pour limiter l'effet, mais l'hypothèse d'une pose comparable n'est pas validée. Les deux enregistreurs d'un même bogie du samedi ne sont corrélés qu'à 0,19.
 2. Les seuils 3, 4 et 6 sont des seuils de statistique robuste, pas de maintenance : ils ne sont calibrés sur aucun défaut connu.
 3. L'indice de dommage est relatif et n'a pas d'interprétation mécanique.
-4. Deux passages voisins se ressemblent beaucoup, donc un test par passage est un peu plus optimiste qu'un test sur un autre jour.
+4. Deux passages voisins se ressemblent beaucoup, donc un test par passage est plus optimiste qu'un test sur un autre jour (écart non chiffré).
 5. Un tronçon à plus de 30 m de la trace habituelle ne peut pas être critical : son GPS est douteux. Il reste en watch.
 
 ## Figures

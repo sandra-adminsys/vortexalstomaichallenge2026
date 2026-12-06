@@ -21,12 +21,12 @@ La clé est `trip` (le nom de l'enregistreur, par exemple `S-B1-TM2`) avec `segm
 
 **Conditions de circulation.** `speed_mean` est la vitesse moyenne et `speed_std` son écart-type, qui signale les accélérations et les freinages.
 
-**Vibrations.** `rms_x_s1`, `rms_y_s1` et `rms_z_s1` sont les rms par axe. `vrms_s1 = √(rms_x² + rms_y² + rms_z²)` est l'indicateur global. `peak_s1` est la plus grande norme de l'accélération sur le tronçon, et `crest_s1 = peak / vrms` le facteur de crête.
+**Vibrations.** `rms_x_s1`, `rms_y_s1` et `rms_z_s1` sont les rms par axe. `vrms_s1 = √(rms_x² + rms_y² + rms_z²)` est l'indicateur global. `peak_s1` est la norme maximale de l'accélération sur le tronçon, et `crest_s1 = peak / vrms` le facteur de crête.
 
 **Qualité.** `coverage` est la part des échantillons attendus présents. `frac_edge` est la part dans la première ou dernière seconde d'un bloc (transitoire du filtre). `has_gap` et `has_saturation` sont des indicateurs booléens. `quality` vaut `ok`, `suspect` ou `bad`, et `quality_reasons` en donne les raisons :
 
-- **bad** : moins de 40 échantillons, couverture sous 50 %, trou de plus d'une seconde dans le tronçon, ou aucun signal filtré. Le Vrms est alors souvent vide, volontairement.
-- **suspect** : tronçon partiel (moins de 16 m), petit trou, plus de 10 % de lignes interpolées, plus de 20 % de bord de filtre, ou saturation.
+- **bad** : moins de 40 échantillons, couverture sous 50 %, trou de plus d'une seconde dans le tronçon, ou aucun signal filtré. Le Vrms est alors vide quand il n'y a aucun signal filtré, volontairement.
+- **suspect** : tronçon partiel (moins de 16 m), trou de 1 s ou moins, plus de 10 % de lignes interpolées, plus de 20 % de bord de filtre, ou saturation.
 - **ok** : tout le reste. Seuls les tronçons `ok` servent à apprendre.
 
 ## `segment_passes.csv` et `passes.csv`

@@ -23,7 +23,7 @@ Nous avons refait tout le nettoyage avec cinq fréquences de coupure. Le nombre 
 | 2 Hz | 0,1489 | 94,9 % | 90,6 % |
 | 5 Hz | 0,1462 | 94,3 % | 86,6 % |
 
-De 0,2 à 1 Hz, le classement des tronçons est pratiquement identique : les zones critiques ne dépendent donc pas de ce choix. Le filtre retire surtout la gravité, car presque toute l'énergie de vibration est au-dessus de 5 Hz. Le pic est l'indicateur le plus sensible, parce qu'une coupure haute entame la forme des chocs. Au-delà de 2 Hz, il commence à changer. Nous gardons 0,5 Hz.
+De 0,2 à 1 Hz, au moins 97,2 % des 5 % de tronçons les plus vibrants restent les mêmes : les zones critiques ne dépendent donc pas de ce choix. Le filtre retire la gravité, et le Vrms médian ne baisse que de 2,7 % entre 0,5 et 5 Hz (0,1502 g à 0,1462 g) : l'énergie de vibration est donc au-dessus de 5 Hz. Le pic est l'indicateur le plus sensible, parce qu'une coupure haute entame la forme des chocs. Au-delà de 2 Hz, il commence à changer. Nous gardons 0,5 Hz.
 
 ## Seuil de choc k (retenu : 5)
 
@@ -31,9 +31,9 @@ Un tronçon est un choc quand son pic dépasse la médiane des pics plus k fois 
 
 ## Règle d'anomalie (retenu : z > 4, ou z > 3 deux fois de suite)
 
-Nous avons comparé six couples de seuils, de 3 et 2 jusqu'à 8 et 5. La règle retenue signale environ 5 % des tronçons. Environ 7 % seulement de ces signalements sont confirmés par un autre enregistreur, ce qui vaut le double du hasard, mais reste faible. Resserrer les seuils n'améliore pas ce taux de façon nette (il reste entre 3 % et 9 %). Le problème ne vient donc pas du seuil mais du fait qu'un signalement isolé est un bruit de mesure fréquent.
+Nous avons comparé six couples de seuils, de 3 et 2 jusqu'à 8 et 5. La règle retenue signale environ 5 % des tronçons. Seuls 7 % de ces signalements sont confirmés par un autre enregistreur, ce qui vaut le double du hasard, mais reste bas. Resserrer les seuils n'améliore pas ce taux de façon nette (il reste entre 3 % et 9 %). Le problème ne vient donc pas du seuil mais du fait qu'un signalement isolé est un bruit de mesure fréquent.
 
-C'est la raison d'être des **deux niveaux** : *watch* garde la règle ci-dessus, et *critical* exige un z plus fort (> 6, ou > 4 deux fois) **et** la confirmation d'un autre enregistreur. Sur le jeu complet, cela donne 2 258 tronçons watch et 58 critical sur 43 lieux.
+C'est la raison d'être des **deux niveaux** : *watch* garde la règle ci-dessus, et *critical* exige un z plus élevé (> 6, ou > 4 deux fois) **et** la confirmation d'un autre enregistreur. Sur le jeu complet, cela donne 2 258 tronçons watch et 58 critical sur 43 lieux.
 
 ## Distance maximale à la trace habituelle (retenu : 30 m)
 

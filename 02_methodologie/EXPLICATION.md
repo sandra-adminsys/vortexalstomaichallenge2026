@@ -24,7 +24,7 @@ flowchart LR
 
 | Étape | Ce qu'elle fait | Pourquoi |
 |---|---|---|
-| 1. Nettoyage | Corrige les dates, enlève les doublons de temps, les sauts GPS et les vitesses impossibles, filtre les très basses fréquences (passe-haut 0,5 Hz), puis découpe la ligne en tronçons de 20 m et en passages. | Des mesures fausses fabriqueraient de fausses alertes. |
+| 1. Nettoyage | Corrige les dates, enlève les doublons de temps, les sauts GPS et les vitesses impossibles, retire les fréquences inférieures à 0,5 Hz (passe-haut), puis découpe la ligne en tronçons de 20 m et en passages. | Des mesures fausses fabriqueraient de fausses alertes. |
 | 2. Variables | Calcule pour chaque tronçon le Vrms, le pic de choc, un indice relatif de dommage, et associe un identifiant de lieu aux tronçons qui se superposent. | Comparer le même endroit d'un passage à l'autre. |
 | 3a. Statistique | Donne la vibration habituelle d'un lieu (médiane des autres passages) et calcule un score d'écart robuste (z). | Méthode simple, expliquable, sans apprentissage. |
 | 3b. IA | Prédit la vibration attendue avec un gradient boosting, à partir de la vitesse, de la position et de l'enregistreur. | Capter des effets que la médiane ne voit pas (vitesse, sens). |
@@ -32,7 +32,7 @@ flowchart LR
 | 5. Carte | Carte interactive et graphiques, avec légende, unités et seuils. | Montrer où inspecter. |
 
 ## 3. Les notions clés
-- **Vrms** : la force moyenne de la vibration. Pour chaque axe on mesure le rms, puis on les réunit : `Vrms = √(rms_x² + rms_y² + rms_z²)`. Plus il est grand, plus ça secoue.
+- **Vrms** : la force moyenne de la vibration. Pour chaque axe on mesure le rms, puis on les réunit : `Vrms = √(rms_x² + rms_y² + rms_z²)`. Plus il est élevé, plus la vibration est intense.
 - **Tronçon** : 20 m de voie. **Fenêtre** : 1 seconde de mesure. **Passage** : une traversée de la ligne dans un sens, d'un terminus à l'autre.
 - **Lieu** : un tronçon retrouvé à la même place, d'un passage et d'un enregistreur à l'autre (`location_id`).
 - **Score z** : `z = (écart − médiane) / (1,4826 × MAD)`. On compare l'écart d'un tronçon à l'écart habituel de son trajet. Médiane et MAD résistent aux valeurs extrêmes.
@@ -78,7 +78,7 @@ flowchart LR
 - **Statistique** (`stat_rec`) : une référence **par enregistreur**, car deux capteurs ne sont pas posés au même endroit.
 - **IA** : `HistGradientBoosting` pour chaque axe, puis recomposition du Vrms. L'encodage du lieu est calculé hors échantillon pour ne pas fuir la cible.
 - **Résultats sur le test** (4 passages, 5 648 tronçons) : IA R² 0,863 et MAE 0,0333 g ; statistique par enregistreur R² 0,842 et MAE 0,0320 g ; référence commune R² 0,100.
-- **Lecture honnête** : l'IA et la statistique par enregistreur sont presque à égalité ; les écarts sont petits et non testés statistiquement. L'IA gagne sur les tronçons à surveiller (erreur 0,122 contre 0,151), la statistique sur les tronçons normaux.
+- **Lecture honnête** : l'IA et la statistique par enregistreur ont des scores proches (R² de 0,863 contre 0,842, MAE de 0,0333 g contre 0,0320 g) ; ces écarts n'ont pas été testés statistiquement. L'IA gagne sur les tronçons à surveiller (erreur 0,122 contre 0,151), la statistique sur les tronçons normaux.
 
 ## 7. Diagramme de classes : les objets du projet
 
@@ -183,14 +183,14 @@ La chaîne s'arrête à la première erreur et chaque étape mesure sa consommat
 Le modèle d'IA était l'étape la plus coûteuse. Nous l'avons optimisé sans changer la précision : 1,853 Wh à 0,196 Wh (−89 %), de 322 s à 58 s de calcul pour cette étape (mesure par codecarbon). Ce sont des estimations à partir de la charge du processeur, pas des mesures à la prise. Détail : `energie.md`, `../04_statistique/resultats/energy_levers.csv`.
 
 ## 11. Limites à connaître
-1. **Pas de vérité terrain** : un *critical* est un candidat reproduit par plusieurs enregistreurs, pas un défaut prouvé. Nous ne calculons donc ni F1 ni précision d'alerte.
-2. **Reproductibilité des alertes faible** : 85 % des lieux signalés et traversés au moins 6 fois ne sont signalés que dans moins de 20 % des passages.
-3. Deux capteurs d'une même rame se corrèlent peu sur un cas (`S-B1-TM1` / `S-B1-TM2`, 0,19) : à vérifier.
+1. **Pas de vérité terrain** : un *critical* est un candidat reproduit par au moins deux enregistreurs, pas un défaut prouvé. Nous ne calculons donc ni F1 ni précision d'alerte.
+2. **Reproductibilité des alertes limitée** : 85 % des lieux signalés et traversés au moins 6 fois ne sont signalés que dans moins de 20 % des passages.
+3. Deux capteurs d'une même rame ont une corrélation de seulement 0,19 pour `S-B1-TM1` et `S-B1-TM2` (0,5 à 0,9 pour les autres paires) : à vérifier.
 4. Deux rames probables : les niveaux ne se comparent pas d'un jour à l'autre sans référence par enregistreur.
 5. Les seuils z (4 et 6) ne sont calibrés sur aucune étiquette ; leur sensibilité est étudiée dans `sensibilite_des_seuils.md`.
 6. L'indice de dommage est **relatif** : ce n'est pas une durée de vie.
 
 ## 12. Recommandations de maintenance
-- Faire vérifier sur le terrain les lieux *critical* confirmés par plusieurs enregistreurs, en commençant par ceux qui reviennent à plusieurs passages (`top20_flagged_locations.csv`).
+- Faire vérifier sur le terrain les lieux *critical* confirmés par au moins deux enregistreurs, en commençant par ceux qui reviennent à au moins trois passages (`top20_flagged_locations.csv`).
 - Obtenir un jour de mesure supplémentaire ou des étiquettes d'Alstom pour calibrer les seuils.
-- Utiliser une méthode mixte : statistique par enregistreur comme référence, IA pour les zones à forte vibration.
+- Utiliser une méthode mixte : statistique par enregistreur comme référence, IA pour les zones à vibration élevée (tronçons watch).

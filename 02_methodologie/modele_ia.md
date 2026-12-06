@@ -8,7 +8,7 @@ Il travaille sur des fenêtres glissantes de 1 s. Pour chaque fenêtre, trois mo
 
 ## Pourquoi un gradient boosting
 
-Nous avons retenu un `HistGradientBoosting` de scikit-learn plutôt qu'un réseau de neurones. Il gère bien un petit nombre de variables, il se calcule en quelques dizaines de secondes sur un processeur ordinaire, et son importance des variables se lit facilement. Pour un sujet où l'explicabilité compte et où la référence statistique est déjà très bonne, un modèle plus lourd n'aurait pas été justifié.
+Nous avons retenu un `HistGradientBoosting` de scikit-learn plutôt qu'un réseau de neurones. Il gère bien les 11 variables d'entrée, il s'entraîne en 53 s sur un processeur ordinaire, et l'importance des variables se lit directement. Pour un sujet où l'explicabilité compte et où la référence statistique atteint déjà un R² de 0,842, un réseau de neurones n'aurait pas été justifié.
 
 ## Ce qu'il reçoit en entrée
 
@@ -22,7 +22,7 @@ Cette configuration a été choisie aussi pour sa sobriété. En comparant sept 
 
 ## Ce qu'il apprend
 
-L'importance par permutation, calculée sur les passages de test, montre que la **vitesse** domine nettement : mélanger cette variable fait perdre 0,93 de R². Viennent ensuite la position (latitude 0,30, longitude 0,23), l'historique du lieu (0,21) et le sens de marche (0,06). C'est cohérent avec ce qu'on attend : une rame vibre plus vite, et la voie n'est pas la même partout.
+L'importance par permutation, calculée sur les passages de test, montre que la **vitesse** domine : mélanger cette variable fait perdre 0,93 de R², contre 0,30 au plus pour les autres variables. Viennent ensuite la position (latitude 0,30, longitude 0,23), l'historique du lieu (0,21) et le sens de marche (0,06). C'est cohérent avec ce qu'on attend : une rame vibre plus vite, et la voie n'est pas la même partout.
 
 ## Résultats et limites
 

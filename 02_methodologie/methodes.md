@@ -8,7 +8,7 @@ Pour chaque tronçon de 20 m, nous calculons le rms de chaque axe, puis le **Vrm
 
 > Vrms = √(rms_x² + rms_y² + rms_z²)
 
-C'est la formule du sujet. Il décrit le niveau de vibration soutenu. Pour repérer les chocs isolés, que la moyenne efface, nous gardons aussi le **pic** (la plus grande norme de l'accélération filtrée sur le tronçon) et le **facteur de crête** (pic divisé par Vrms). Un tronçon est marqué comme choc quand son pic dépasse la médiane des pics plus cinq fois l'écart absolu médian (MAD, multiplié par 1,4826 pour être comparable à un écart-type). Les pics ont une distribution à queue lourde : une moyenne et un écart-type seraient gonflés par les chocs que l'on cherche, alors que médiane et MAD y résistent. Le coefficient 5 est raisonné, pas calé sur des défauts connus.
+C'est la formule du sujet. Il décrit le niveau de vibration soutenu. Pour repérer les chocs isolés, que la moyenne efface, nous gardons aussi le **pic** (la norme maximale de l'accélération filtrée sur le tronçon) et le **facteur de crête** (pic divisé par Vrms). Un tronçon est marqué comme choc quand son pic dépasse la médiane des pics plus cinq fois l'écart absolu médian (MAD, multiplié par 1,4826 pour être comparable à un écart-type). Les pics ont une distribution à queue lourde : une moyenne et un écart-type seraient gonflés par les chocs que l'on cherche, alors que médiane et MAD y résistent. Le coefficient 5 est raisonné, pas calé sur des défauts connus.
 
 L'**indice de dommage** relatif vaut `R × Vrms² × durée`, où R mesure la répétabilité du lieu (nombre de passages divisé par sa médiane). C'est la formule du sujet. Il sert à comparer des lieux entre eux, pas à prévoir une durée de vie.
 
@@ -18,7 +18,7 @@ Le détail des corrections est dans `donnees_et_qualite.md`. Trois choix mérite
 
 Le **filtre passe-haut** est un Butterworth d'ordre 4 à 0,5 Hz, appliqué dans les deux sens (phase nulle) pour que les pics restent alignés sur le GPS. Il retire la gravité et les mouvements lents. Le test de sensibilité montre que ce choix n'est pas critique : de 0,2 à 1 Hz, le classement des tronçons est pratiquement identique (voir `sensibilite_des_seuils.md`).
 
-La **position le long de la ligne** est donnée par la première composante principale des positions GPS. La ligne est presque droite, donc un seul nombre suffit pour dire où l'on est, sans carte. L'axe est sauvegardé pour rester stable quand de nouvelles données arrivent.
+La **position le long de la ligne** est donnée par la première composante principale des positions GPS. La ligne suit un axe unique de 5,4 km, donc un seul nombre suffit pour dire où l'on est, sans carte. L'axe est sauvegardé pour rester stable quand de nouvelles données arrivent.
 
 Les **demi-tours** sont détectés avec une hystérésis : un demi-tour n'est confirmé que si la position recule de plus d'un kilomètre. Un simple test de changement de sens réagirait aux petites variations de vitesse.
 
@@ -28,9 +28,9 @@ Les grilles de 20 m ne tombent pas au même endroit d'un enregistreur à l'autre
 
 ## La référence statistique
 
-Elle répond à la question : quelle vibration est habituelle à cet endroit ? Pour un tronçon, la valeur attendue est la médiane du Vrms du même lieu sur les **autres passages**, avec repli sur la médiane de la tranche de vitesse (par pas de 10 km/h) quand le lieu n'a pas assez d'historique. Nous l'apprenons **par enregistreur** (méthode appelée `stat_rec`), car deux capteurs ne sont pas posés au même endroit et n'ont pas le même niveau. Les passages à moins de 10 km/h sont exclus de la référence (démarrage, freinage).
+Elle répond à la question : quelle vibration est habituelle à cet endroit ? Pour un tronçon, la valeur attendue est la médiane du Vrms du même lieu sur les **autres passages**, avec repli sur la médiane de la tranche de vitesse (par pas de 10 km/h) quand le lieu a moins de 2 observations. Nous l'apprenons **par enregistreur** (méthode appelée `stat_rec`), car deux capteurs ne sont pas posés au même endroit et n'ont pas le même niveau. Les passages à moins de 10 km/h sont exclus de la référence (démarrage, freinage).
 
-Trois variantes plus simples ont servi de points de comparaison : une régression robuste de log Vrms sur log vitesse, une médiane par tranche de vitesse, et une médiane par lieu. Elles montrent que **le lieu explique beaucoup plus que la vitesse seule**, et que la référence par enregistreur est la bonne référence à battre.
+Trois variantes plus simples ont servi de points de comparaison : une régression robuste de log Vrms sur log vitesse, une médiane par tranche de vitesse, et une médiane par lieu. Elles montrent que **le lieu explique plus que la vitesse seule** (R² de 0,118 pour la médiane par lieu contre 0,072 pour la tranche de vitesse), et que la référence par enregistreur est la bonne référence à battre.
 
 ## Le score d'anomalie et les niveaux d'alerte
 

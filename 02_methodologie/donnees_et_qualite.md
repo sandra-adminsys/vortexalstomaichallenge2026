@@ -17,15 +17,15 @@ Vendredi et samedi viennent probablement de deux rames différentes. Les niveaux
 
 Chaque correction a un but précis : éviter qu'une mesure fausse fabrique une fausse alerte.
 
-On remet d'abord les lignes dans l'ordre du temps, et on supprime les horodatages en double (quelques centaines à un millier de lignes par fichier, sur plus de 400 000). Les vitesses impossibles sont annulées : le fichier du vendredi contenait des pointes jusqu'à 320 km/h, qui sont des erreurs GPS, alors que la vitesse normale de la ligne plafonne vers 86 km/h. Les sauts de position GPS sont retirés en comparant chaque point à la médiane des positions voisines (écart de plus de 15 m). La colonne de vitesse a été vérifiée contre la vitesse déduite du GPS : le rapport vaut 3,58, ce qui confirme des km/h.
+On remet d'abord les lignes dans l'ordre du temps, et on supprime les horodatages en double (de 340 à 1 680 lignes par fichier, sur 469 420 à 5 750 720 lignes brutes). Les vitesses impossibles sont annulées : le fichier du vendredi contenait des pointes jusqu'à 320 km/h, qui sont des erreurs GPS, alors que la vitesse normale de la ligne plafonne vers 86 km/h. Les sauts de position GPS sont retirés en comparant chaque point à la médiane des positions voisines (écart de plus de 15 m). La colonne de vitesse a été vérifiée contre la vitesse déduite du GPS : le rapport vaut 3,58, ce qui confirme des km/h.
 
-Le signal d'accélération passe ensuite dans un filtre passe-haut de 0,5 Hz, qui retire la gravité et les mouvements lents de la rame. On ne comble aucun trou de plus de 0,1 s : combler un long trou reviendrait à inventer des vibrations. Les arrêts en station sont repérés (vitesse lissée inférieure à 1 km/h) et exclus du découpage.
+Le signal d'accélération passe ensuite dans un filtre passe-haut de 0,5 Hz, qui retire la gravité et les mouvements lents de la rame. On ne comble aucun trou de plus de 0,1 s : combler un trou de plus de 0,1 s reviendrait à inventer des vibrations. Les arrêts en station sont repérés (vitesse lissée inférieure à 1 km/h) et exclus du découpage.
 
 Les mesures sont enfin découpées en **tronçons de 20 m** d'après la distance GPS cumulée, et en fenêtres glissantes de 1 s pour le modèle d'IA. Les paramètres de ce nettoyage sont tous regroupés dans la classe `Config` de `src/cleaning/metro_cleaning.py` : aucun n'est caché ailleurs.
 
 ## Combien de mesures sont exploitables
 
-Chaque tronçon reçoit une étiquette : `ok`, `suspect` (utilisable avec prudence, par exemple à cause d'un effet de bord du filtre) ou `bad` (trop peu de données ou trou). Les tronçons de dépôt ou de manœuvre sont marqués « hors passage ». Seuls les tronçons `ok` servent à apprendre.
+Chaque tronçon reçoit une étiquette : `ok`, `suspect` (utilisable avec prudence, par exemple à cause d'un effet de bord du filtre) ou `bad` (moins de 40 échantillons, couverture sous 50 % ou trou de plus d'une seconde). Les tronçons de dépôt ou de manœuvre sont marqués « hors passage ». Seuls les tronçons `ok` servent à apprendre.
 
 | Enregistreur | Exploitable | Suspect | Mauvais | Hors passage |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ Chaque tronçon reçoit une étiquette : `ok`, `suspect` (utilisable avec pruden
 | T2-B2-TM1 | 93,5 % | 1,8 % | 1,5 % | 3,2 % |
 | T2-B2-TM2 | 88,9 % | 1,4 % | 2,0 % | 7,7 % |
 
-Au total, 70 705 tronçons de 20 m. Les enregistreurs du samedi sont tous au-dessus de 94 %. Le moins bon, `T2-B1-TM2`, perd surtout des mesures prises au dépôt avant ou après le service. Les tronçons `bad` sont presque toujours collés à un trou d'enregistrement, et les `suspect` à un effet de bord du filtre.
+Au total, 70 705 tronçons de 20 m. Les enregistreurs du samedi sont tous au-dessus de 94 %. Le moins bon, `T2-B1-TM2`, perd 14,5 % de ses tronçons, hors passage : mesures prises au dépôt avant ou après le service. Les tronçons `bad` viennent de moins de 40 échantillons, d'une couverture sous 50 % ou d'un trou de plus d'une seconde. Les `suspect` viennent d'un tronçon de moins de 16 m, d'un trou de 1 s ou moins, de plus de 10 % de lignes interpolées, de plus de 20 % de bord de filtre ou d'une saturation.
 
 ## Quelques particularités du premier jeu (vendredi)
 
@@ -50,4 +50,4 @@ Au total, 70 705 tronçons de 20 m. Les enregistreurs du samedi sont tous au-des
 
 Un **passage** est une traversée de la ligne dans un sens, d'un terminus à l'autre (environ 5,4 km). On les détecte à partir de la position le long de l'axe de la ligne : un demi-tour est confirmé quand la position recule de plus d'un kilomètre depuis son maximum. Le jeu complet compte 38 passages (8 le vendredi, 30 le samedi). Un passage reçoit le même numéro pour tous les enregistreurs de la même sortie, et les passages incomplets ou de dépôt reçoivent −1 et ne servent jamais à un test.
 
-Une limite à garder en tête : deux passages voisins se ressemblent beaucoup (même rame, mêmes conditions, même soirée). Un test par passage est donc un peu plus optimiste qu'un test sur un autre jour.
+Une limite à garder en tête : deux passages voisins partagent la même rame, les mêmes conditions et la même soirée, donc leurs mesures sont corrélées. Un test par passage est donc plus optimiste qu'un test sur un autre jour (écart non chiffré).

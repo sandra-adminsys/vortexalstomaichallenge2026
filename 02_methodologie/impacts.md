@@ -47,15 +47,15 @@ Le total correspond à environ 0,015 g de CO₂e (intensité du réseau françai
 | Maintenabilité | 6 tests (découpage sans fuite, niveaux d'alerte, modèle, énergie, second jeu, relance). Erreurs de schéma explicites. |
 | Mesure continue | Chaque étape de la chaîne et chaque cellule recalculée du notebook mesure sa consommation. |
 | Pas d'appel réseau | codecarbon fonctionne hors ligne ; aucune donnée n'est envoyée. |
-| Modèle léger | Gradient boosting sur CPU, 3 petits modèles de 0,5 Mo chacun, au lieu d'un réseau de neurones. |
+| Modèle léger | Gradient boosting sur CPU, 3 modèles de 0,5 Mo chacun, au lieu d'un réseau de neurones. |
 
 ## 4. Impacts multi-critères
 
 | Critère | Effet du projet | Nature | Niveau de preuve |
 |---|---|---|---|
-| Énergie du calcul | 0,36 Wh par exécution complète | négatif, très faible | mesuré (estimation CPU) |
+| Énergie du calcul | 0,36 Wh par exécution complète | négatif, 0,36 Wh par exécution | mesuré (estimation CPU) |
 | Matériel | Un ordinateur ordinaire suffit, aucun serveur dédié ni GPU | neutre | constaté |
-| Stockage | Carte de 28 Mo, graphiques de 13 Mo, modèles de 28 Mo ; données brutes de plusieurs centaines de Mo à conserver | négatif, faible | mesuré (tailles) |
+| Stockage | Carte de 28 Mo, graphiques de 13 Mo, modèles de 1,5 Mo (42 Mo au total) ; données brutes à conserver : 5,0 Go de CSV | négatif, 42 Mo produits et 5,0 Go d'entrée | mesuré (tailles) |
 | Maintenance du réseau | Cibler les inspections peut réduire les contrôles inutiles et les déplacements | positif possible | hypothèse, non validée |
 | Sécurité et fiabilité | Repérer plus tôt une zone qui vibre anormalement | positif possible | hypothèse : pas de vérité terrain |
 | Usure et déchets | Détecter tôt peut allonger la durée de vie de la voie et des rames | positif possible | hypothèse, l'indice de dommage est relatif |
@@ -99,7 +99,7 @@ flowchart TB
 | Fausse confiance dans l'outil | Une carte rassurante peut remplacer l'inspection visuelle | Les alertes sont présentées comme des pistes, pas des preuves ; validation humaine ; limites écrites dans la note |
 | Multiplication des capteurs et modèles | Un outil qui marche donne envie de l'étendre | Garder la méthode statistique par enregistreur comme référence légère ; n'utiliser l'IA que si elle apporte un gain |
 | Fatigue d'alerte | Trop d'alertes watch (2 258 tronçons) | Deux niveaux ; critical seulement s'il est confirmé par un autre enregistreur ; sensibilité des seuils étudiée |
-| Réentraînement fréquent | Plus de données donne envie de tout recalculer | Relancer l'étape IA seulement si les données changent beaucoup ; énergie mesurée à chaque exécution |
+| Réentraînement fréquent | Plus de données donne envie de tout recalculer | Relancer l'étape IA seulement si de nouveaux jours de mesure sont ajoutés ; énergie mesurée à chaque exécution |
 | Données qui s'accumulent | Chaque jour de mesure ajoute des centaines de Mo | Conserver les tronçons de 20 m et les résultats, archiver ou purger les CSV bruts selon la règle d'Alstom |
 
 ## 7. Actions et choix pour réduire l'impact
@@ -117,8 +117,8 @@ Nous avons cherché à diminuer le coût de l'étape la plus gourmande (le modè
 | **Retenu : encodage unique + 150 itérations** | **53** | **0,196** | **0,8626** |
 | Retenu + une fenêtre sur deux | 42 | 0,136 | 0,8562 |
 
-- **Choix retenu :** −89 % d'énergie et la même précision (R² même un peu meilleur). Nous n'avons pas retenu la dernière variante : −31 % d'énergie en plus, mais une précision en baisse.
-- **Alternative la plus sobre :** la référence statistique par enregistreur (R² 0,842) coûte presque rien et reste proche de l'IA (0,863). Si le gain de l'IA ne justifie pas son coût, la référence statistique suffit : c'est notre recommandation de méthode mixte.
+- **Choix retenu :** −89 % d'énergie et la même précision (R² de 0,8626 contre 0,8587). Nous n'avons pas retenu la dernière variante : −31 % d'énergie en plus, mais une précision en baisse.
+- **Alternative la plus sobre :** la référence statistique par enregistreur (R² 0,842) consomme 0,02 Wh contre 0,29 Wh pour l'IA, avec un R² de 0,842 contre 0,863. Si le gain de l'IA ne justifie pas son coût, la référence statistique suffit : c'est notre recommandation de méthode mixte.
 - **Réduction des usages :** résultats relus plutôt que recalculés ; étape IA relancée seulement à la demande.
 - **Limitation des effets rebonds :** voir §6.
 
@@ -127,4 +127,4 @@ Nous avons cherché à diminuer le coût de l'étape la plus gourmande (le modè
 1. Estimation du processeur par codecarbon, avec une puissance par défaut possible selon la machine : ordre de grandeur uniquement.
 2. Cycle de vie incomplet : fabrication du matériel, réseau, stockage et outils de développement ne sont pas comptés.
 3. Les bénéfices pour la maintenance sont des hypothèses : sans étiquettes d'Alstom, nous ne pouvons pas chiffrer les inspections évitées ni les défauts détectés.
-4. Le calcul d'impact de l'exploitation réelle (une exécution par jour, par semaine, sur toute une flotte) reste à faire avec Alstom ; à 0,36 Wh par exécution, il restera très faible devant l'énergie du transport lui-même.
+4. Le calcul d'impact de l'exploitation réelle (une exécution par jour, par semaine, sur toute une flotte) reste à faire avec Alstom ; à 0,36 Wh par exécution, l'énergie du transport lui-même n'est pas chiffrée ici, donc la comparaison reste à faire.
