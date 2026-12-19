@@ -4,3 +4,34 @@ __pycache__/
 .ipynb_checkpoints/
 03_code_notebooks_modeles/data/
 *.zip
+
+# Secrets et acces
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credential*
+*secret*
+.claude/
+.vscode/
+.idea/
+
+# Donnees brutes (jamais versionnees)
+transfer-*/
+**/data/raw/
+
+# Sorties regenerees par run_all.py (copies deja livrees dans 04_ et 05_)
+03_code_notebooks_modeles/app/*.html
+03_code_notebooks_modeles/app/map_thresholds.json
+03_code_notebooks_modeles/docs/
+03_code_notebooks_modeles/reports/
+
+# Fichiers personnels et temporaires
+PERSONNEL/
+*.pptx
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
