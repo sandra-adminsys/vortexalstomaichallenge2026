@@ -6,9 +6,9 @@ Ce dossier contient ce que demande le sujet : le code, les notebooks, les modèl
 
 **Réalisation**
 1. Sandra HANBO
-2. Manke Henoch Prince Dylan KOKORA
 
 **Relecture et vérification**
+2. Manke Henoch Prince Dylan KOKORA
 3. Rhina Monika LACMOU DZUFO
 4. Carele DIFFO
 
